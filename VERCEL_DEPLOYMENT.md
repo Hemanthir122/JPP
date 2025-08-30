@@ -33,7 +33,11 @@
 
 ### 4. Set Up Environment Variables
 
-Add the following environment variables in the Vercel dashboard:
+You need to set up environment variables in two ways:
+
+#### Option 1: Direct Environment Variables (Recommended for Simplicity)
+
+Add the following environment variables in the Vercel dashboard (Project Settings > Environment Variables):
 
 ```
 MONGODB_URI=your_mongodb_connection_string
@@ -42,7 +46,29 @@ ADMIN_EMAIL=your_admin_email
 ADMIN_PASSWORD=your_admin_password
 ```
 
-> **Important**: Never commit your actual environment variables to your repository. Use Vercel's environment variables feature to securely store them.
+> **Note**: The project's `vercel.json` file is now configured to use these direct environment variables, making this the simplest approach.
+
+#### Option 2: Using Vercel Secrets (Recommended for Production)
+
+1. First, create secrets using the Vercel CLI:
+
+```bash
+# Install Vercel CLI if you haven't already
+npm i -g vercel
+
+# Login to Vercel
+vercel login
+
+# Add secrets
+vercel secrets add mongodb_uri "your_mongodb_connection_string"
+vercel secrets add jwt_secret "your_jwt_secret"
+vercel secrets add admin_email "your_admin_email"
+vercel secrets add admin_password "your_admin_password"
+```
+
+2. These secrets will be automatically linked through the `vercel.json` configuration.
+
+> **Important**: Never commit your actual environment variables to your repository. Use Vercel's environment variables or secrets feature to securely store them.
 
 ### 5. Deploy
 
@@ -85,6 +111,8 @@ Vercel automatically sets up continuous deployment. Any changes pushed to your m
 
 - Double-check that all required environment variables are set in Vercel
 - Ensure the variable names match exactly with what your application expects
+- If you see an error like "Environment Variable 'MONGODB_URI' references Secret 'mongodb_uri', which does not exist", you need to create the secrets using Vercel CLI as described in the "Set Up Environment Variables" section
+- Alternatively, you can modify the `vercel.json` file to use direct environment variables instead of secrets
 
 ## Optimizing Your Vercel Deployment
 
